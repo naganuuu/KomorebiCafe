@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>森のカフェ こもれび</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garant:ital,wght@0,300;0,400;1,300;1,400&family=Noto+Serif+JP:wght@200;300;400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --cream: oklch(97% 0.012 80);
+      --cream-dark: oklch(93% 0.016 75);
+      --charcoal: oklch(22% 0.015 60);
+      --charcoal-mid: oklch(40% 0.015 60);
+      --brown: oklch(52% 0.06 55);
+      --brown-light: oklch(72% 0.04 60);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--cream);
+      color: var(--charcoal);
+      font-family: 'Noto Serif JP', serif;
+      font-weight: 300;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 48px;
+      mix-blend-mode: multiply;
+    }
+
+    .nav-logo {
+      font-family: 'Noto Serif JP', serif;
+      font-weight: 200;
+      font-size: 14px;
+      letter-spacing: 0.15em;
+      color: var(--cream);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'Cormorant Garant', serif;
+      font-weight: 300;
+      font-size: 13px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--cream);
+      text-decoration: none;
+      opacity: 0.9;
+      transition: opacity 0.2s;
+    }
+
+    .nav-links a:hover {
+      opacity: 1;
+    }
+
+    /* ─── HERO ─── */
+    #hero {
+      position: relative;
+      height: 100svh;
+      overflow: hidden;
+    }
+
+    #hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 40%;
+      display: block;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        oklch(0% 0 0 / 0.25) 0%,
+        oklch(0% 0 0 / 0.1) 50%,
+        oklch(0% 0 0 / 0.45) 100%
+      );
+    }
+
+    .hero-text {
+      position: absolute;
+      bottom: 80px;
+      left: 60px;
+    }
+
+    .hero-en {
+      font-family: 'Cormorant Garant', serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: 14px;
+      letter-spacing: 0.3em;
+      color: var(--cream);
+      opacity: 0.75;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+
+    .hero-ja {
+      font-family: 'Noto Serif JP', serif;
+      font-weight: 200;
+      font-size: clamp(36px, 5vw, 58px);
+      letter-spacing: 0.15em;
+      color: var(--cream);
+      line-height: 1.3;
+    }
+
+    /* ─── SECTIONS ─── */
+    section {
+      padding: 100px 0;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 48px;
+    }
+
+    .section-label {
+      font-family: 'Cormorant Garant', serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: 12px;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--brown);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Noto Serif JP', serif;
+      font-weight: 200;
+      font-size: clamp(26px, 3vw, 36px);
+      letter-spacing: 0.1em;
+      color: var(--charcoal);
+      margin-bottom: 0;
+    }
+
+    .divider {
+      width: 32px;
+      height: 1px;
+      background: var(--brown-light);
+      margin: 28px 0;
+    }
+
+    /* ─── CONCEPT ─── */
+    #concept {
+      background: var(--cream);
+    }
+
+    .concept-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .concept-text p {
+      font-size: 15px;
+      line-height: 2.2;
+      color: var(--charcoal-mid);
+      letter-spacing: 0.05em;
+      text-wrap: pretty;
+    }
+
+    .concept-text p + p {
+      margin-top: 1.4em;
+    }
+
+    .concept-image {
+      position: relative;
+      aspect-ratio: 4/5;
+      overflow: hidden;
+    }
+
+    .concept-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+
+    .concept-image:hover img {
+      transform: scale(1.03);
+    }
+
+    /* ─── MENU ─── */
+    #menu {
+      background: var(--cream-dark);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      margin-top: 48px;
+      border-top: 1px solid oklch(80% 0.015 60);
+    }
+
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 22px 0;
+      border-bottom: 1px solid oklch(85% 0.012 60);
+    }
+
+    .menu-item:nth-child(odd) {
+      padding-right: 48px;
+    }
+
+    .menu-item:nth-child(even) {
+      padding-left: 48px;
+      border-left: 1px solid oklch(85% 0.012 60);
+    }
+
+    .menu-category {
+      margin-top: 48px;
+    }
+
+    .menu-category-label {
+      font-family: 'Cormorant Garant', serif;
+      font-style: italic;
+      font-size: 13px;
+      letter-spacing: 0.25em;
+      color: var(--brown);
+      margin-bottom: 0;
+    }
+
+    .menu-name {
+      font-family: 'Noto Serif JP', serif;
+      font-weight: 300;
+      font-size: 15px;
+      letter-spacing: 0.06em;
+      color: var(--charcoal);
+    }
+
+    .menu-price {
+      font-family: 'Cormorant Garant', serif;
+      font-weight: 400;
+      font-size: 16px;
+      letter-spacing: 0.05em;
+      color: var(--brown);
+      white-space: nowrap;
+      margin-left: 24px;
+    }
+
+    .menu-note {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--charcoal-mid);
+      opacity: 0.7;
+      margin-top: 20px;
+    }
+
+    /* ─── NEWS ─── */
+    #news {
+      background: var(--cream-dark);
+    }
+
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+    }
+
+    .news-card {
+      background: var(--cream);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .news-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .news-date {
+      font-family: 'Cormorant Garant', serif;
+      font-size: 12px;
+      letter-spacing: 0.15em;
+      color: var(--charcoal-mid);
+      opacity: 0.7;
+    }
+
+    .news-tag {
+      font-family: 'Cormorant Garant', serif;
+      font-style: italic;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border: 1px solid currentColor;
+    }
+
+    .news-tag--seasonal {
+      color: var(--brown);
+    }
+
+    .news-tag--local {
+      color: var(--charcoal-mid);
+    }
+
+    .news-title {
+      font-family: 'Noto Serif JP', serif;
+      font-weight: 300;
+      font-size: 15px;
+      letter-spacing: 0.06em;
+      color: var(--charcoal);
+      line-height: 1.7;
+    }
+
+    .news-body {
+      font-size: 13px;
+      line-height: 2;
+      color: var(--charcoal-mid);
+      letter-spacing: 0.04em;
+      flex: 1;
+    }
+
+    /* ─── INFO ─── */
+    #info {
+      background: var(--cream);
+    }
+
+    .info-inner {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 40px;
+    }
+
+    .info-table tr {
+      border-bottom: 1px solid oklch(87% 0.012 60);
+    }
+
+    .info-table td {
+      padding: 16px 0;
+      font-size: 14px;
+      line-height: 1.8;
+      vertical-align: top;
+    }
+
+    .info-table td:first-child {
+      font-family: 'Cormorant Garant', serif;
+      font-style: italic;
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--brown);
+      width: 100px;
+      padding-right: 24px;
+      padding-top: 18px;
+    }
+
+    .info-table td:last-child {
+      color: var(--charcoal-mid);
+      letter-spacing: 0.04em;
+    }
+
+    .map-image {
+      margin-top: 40px;
+      width: 100%;
+      aspect-ratio: 4/3;
+      overflow: hidden;
+    }
+
+    .map-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--charcoal);
+      padding: 48px;
+      text-align: center;
+    }
+
+    .footer-name {
+      font-family: 'Noto Serif JP', serif;
+      font-weight: 200;
+      font-size: 16px;
+      letter-spacing: 0.2em;
+      color: var(--cream);
+      opacity: 0.85;
+      margin-bottom: 10px;
+    }
+
+    .footer-copy {
+      font-family: 'Cormorant Garant', serif;
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      color: var(--cream);
+      opacity: 0.4;
+    }
+
+    /* ─── FADE IN ─── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      .hero-text { left: 28px; bottom: 56px; }
+      .container { padding: 0 28px; }
+      section { padding: 72px 0; }
+      .concept-inner { grid-template-columns: 1fr; gap: 40px; }
+      .concept-image { order: -1; aspect-ratio: 16/9; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .menu-item:nth-child(even) { padding-left: 0; border-left: none; }
+      .menu-item:nth-child(odd) { padding-right: 0; }
+      .info-inner { grid-template-columns: 1fr; gap: 48px; }
+      .news-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#">森のカフェ こもれび</a>
+    <ul class="nav-links">
+      <li><a href="#concept">Concept</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#news">News</a></li>
+      <li><a href="#info">Access</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <img src="uploads/top.jpeg" alt="森のカフェ こもれび">
+    <div class="hero-overlay"></div>
+    <div class="hero-text">
+      <p class="hero-en">Forest Café</p>
+      <h1 class="hero-ja">森のカフェ<br>こもれび</h1>
+    </div>
+  </section>
+
+  <!-- CONCEPT -->
+  <section id="concept">
+    <div class="container">
+      <div class="concept-inner">
+        <div class="concept-text fade-in">
+          <p class="section-label">Concept</p>
+          <h2 class="section-title">木漏れ日の<br>なかで</h2>
+          <div class="divider"></div>
+          <p>森の中にある静かで落ち着いたカフェ。窓から差し込む柔らかな木漏れ日のもと、ゆっくりとした時間をお過ごしいただけます。</p>
+          <p>こだわりのコーヒーと、季節の素材を使った自家製スイーツ。日常の喧騒を忘れ、自然の息づかいを感じながら、心ゆくまでくつろいでください。</p>
+        </div>
+        <div class="concept-image fade-in">
+          <img src="uploads/exterior.jpeg" alt="店舗外観">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu">
+    <div class="container">
+      <div class="fade-in">
+        <p class="section-label">Menu</p>
+        <h2 class="section-title">メニュー</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="menu-grid fade-in">
+        <div class="menu-item">
+          <span class="menu-name">こもれびブレンドコーヒー</span>
+          <span class="menu-price">¥550</span>
+        </div>
+        <div class="menu-item">
+          <span class="menu-name">季節のハーブティー</span>
+          <span class="menu-price">¥600</span>
+        </div>
+        <div class="menu-item">
+          <span class="menu-name">カフェラテ</span>
+          <span class="menu-price">¥650</span>
+        </div>
+        <div class="menu-item">
+          <span class="menu-name">自家製チーズケーキ</span>
+          <span class="menu-price">¥500</span>
+        </div>
+        <div class="menu-item">
+          <span class="menu-name">森のフルーツタルト</span>
+          <span class="menu-price">¥580</span>
+        </div>
+        <div class="menu-item">
+          <span class="menu-name">本日のサンドイッチ</span>
+          <span class="menu-price">¥780</span>
+        </div>
+      </div>
+      <p class="menu-note fade-in">表示価格はすべて税込みです。メニューは仕入れの状況により変更になる場合がございます。</p>
+    </div>
+  </section>
+
+  <!-- NEWS -->
+  <section id="news">
+    <div class="container">
+      <div class="fade-in">
+        <p class="section-label">News &amp; Information</p>
+        <h2 class="section-title">お知らせ</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="news-grid">
+        <div class="news-card fade-in">
+          <div class="news-meta">
+            <span class="news-date">2026.04.29</span>
+            <span class="news-tag news-tag--seasonal">季節限定</span>
+          </div>
+          <p class="news-title">春の苺タルト、始まりました</p>
+          <p class="news-body">地元農家から届いた完熟苺を使った期間限定タルトをご用意しました。数量限定のため、お早めにどうぞ。</p>
+        </div>
+        <div class="news-card fade-in">
+          <div class="news-meta">
+            <span class="news-date">2026.04.15</span>
+            <span class="news-tag news-tag--seasonal">季節限定</span>
+          </div>
+          <p class="news-title">新茶フェア開催中</p>
+          <p class="news-body">5月末まで、静岡産の一番摘み新茶を使ったラテとスイーツをお楽しみいただけます。</p>
+        </div>
+        <div class="news-card fade-in">
+          <div class="news-meta">
+            <span class="news-date">2026.04.01</span>
+            <span class="news-tag news-tag--local">地域情報</span>
+          </div>
+          <p class="news-title">近隣の森林公園、春の開園</p>
+          <p class="news-body">徒歩5分の〇〇森林公園が4月1日より春季営業を開始しました。散策がてら、ぜひお立ち寄りください。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INFO -->
+  <section id="info">
+    <div class="container">
+      <div class="info-inner">
+        <div class="fade-in">
+          <p class="section-label">Access</p>
+          <h2 class="section-title">店舗情報・<br>アクセス</h2>
+          <table class="info-table">
+            <tr>
+              <td>Address</td>
+              <td>東京都〇〇区1-1-1<br>森のビル1F</td>
+            </tr>
+            <tr>
+              <td>Hours</td>
+              <td>10:00 〜 18:00</td>
+            </tr>
+            <tr>
+              <td>Closed</td>
+              <td>毎週水曜日</td>
+            </tr>
+            <tr>
+              <td>Tel</td>
+              <td>03-XXXX-XXXX</td>
+            </tr>
+          </table>
+        </div>
+        <div class="fade-in">
+          <div class="map-image">
+            <img src="uploads/map.jpg" alt="アクセスマップ">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p class="footer-name">森のカフェ こもれび</p>
+    <p class="footer-copy">&copy; 2026 Mori no Café Komorebi. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Fade-in on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
